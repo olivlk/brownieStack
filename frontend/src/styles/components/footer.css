@@ -1,0 +1,18 @@
+.footer {
+  padding: 20px 45px;
+  border-top: 1px solid var(--cream);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--brown-dark);
+  font-size: 10px;
+}
+
+.span-footer {
+  color: var(--brown-medium);
+  font-weight: bold;
+}
+
+.p-footer {
+  font-size: 12px;
+}
