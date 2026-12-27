@@ -1,0 +1,51 @@
+.carrossel {
+  --card: min(280px, 75vw);
+  --gap: 24px;
+  box-sizing: border-box;
+  max-width: calc(3 * var(--card) + 2 * var(--gap) + 32px);
+  margin: 0 auto;
+  padding: 24px 16px; /* espaço para o card crescer sem cortar */
+  overflow: hidden;
+}
+
+.carrossel-trilho {
+  display: flex;
+  gap: var(--gap);
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.carrossel .featured-card {
+  flex: 0 0 var(--card);
+  width: var(--card);
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+  transition: transform 1.2s ease, opacity 1.2s ease, box-shadow 0.3s ease;
+}
+
+.carrossel .featured-card.saindo,
+.carrossel .featured-card.esperando {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.carrossel .featured-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 28px rgba(60, 30, 15, 0.25);
+}
+
+.carrossel .carrossel-trilho.sem-animacao,
+.carrossel .sem-animacao .featured-card {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrossel { overflow-x: auto; }
+  .carrossel .featured-card { transition: none; }
+
+  .carrossel .featured-card.saindo,
+  .carrossel .featured-card.esperando {
+    opacity: 1;
+    transform: none;
+  }
+}

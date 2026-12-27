@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import ProductCard from './productCard'
+import '../styles/components/carrosel.css'
 
 function Carrossel({ produtos, intervalo = 3000 }) {
   const [indice, setIndice] = useState(0)

@@ -1,0 +1,52 @@
+.client-header {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffaf3;
+  border-bottom: 1px solid #eadfd1;
+}
+
+.client-logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #382319;
+  text-decoration: none;
+}
+
+.client-logo span {
+  color: #b87943;
+}
+
+.client-header nav {
+  display: flex;
+  gap: 35px;
+}
+
+.client-header nav a,
+.admin-link {
+  color: #594335;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.client-header nav a:hover {
+  color: #b87943;
+}
+
+@media (max-width: 800px) {
+  .client-header {
+    padding: 20px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .client-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+  }
+}

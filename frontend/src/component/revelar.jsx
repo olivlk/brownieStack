@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import '../styles/components/revelar.css'
 
 function Revelar({ children, atraso = 0 }) {
   const ref = useRef(null)

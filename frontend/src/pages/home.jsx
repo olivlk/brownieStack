@@ -5,6 +5,8 @@ import Footer from '../component/clientFooter'
 import Revelar from '../component/revelar'
 import Carrossel from '../component/carrosel'
 
+import '../styles/pagesStyle/antigos.css'
+
 const products = [
   {
     name: 'Tradicional',

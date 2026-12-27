@@ -16,3 +16,27 @@
 .p-footer {
   font-size: 12px;
 }
+.client-footer span {
+  color: #b87943;
+}
+
+
+.client-footer {
+  background: #382319;
+  color: #f8f3eb;
+  padding: 40px 10%;
+  text-align: center;
+}
+
+.client-footer strong {
+  color: #fff8ee;
+}
+
+.client-footer p {
+  color: #d3bdab;
+  margin: 12px 0;
+}
+
+.client-footer small {
+  color: #bba795;
+}

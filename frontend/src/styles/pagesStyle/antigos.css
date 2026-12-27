@@ -1,0 +1,157 @@
+/* Regras que a Home atual não usa. Guardadas caso outra página precise. */
+.client-hero {
+  min-height: 540px;
+  padding: 75px 10%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-label {
+  color: #b87943;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.12;
+  margin: 20px 0;
+  color: #382319;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #ad7040;
+}
+
+.hero-content p {
+  color: #806d5e;
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 30px;
+}
+
+.hero-button {
+  display: inline-block;
+  background: #563522;
+  color: #fff8ee;
+  padding: 15px 24px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero-button:hover {
+  background: #795035;
+}
+
+.hero-image-placeholder {
+  height: 350px;
+  border-radius: 18px;
+  background: #e9d5bd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #795035;
+  gap: 10px;
+}
+
+.hero-image-placeholder span {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.hero-image-placeholder small {
+  font-size: 12px;
+}
+
+.client-products-section {
+  padding: 85px 9%;
+  background: #fffaf3;
+}
+
+.client-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.client-product {
+  background: #fff;
+  border: 1px solid #eee3d7;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.client-product:hover {
+  transform: translateY(-5px);
+}
+
+.client-product-image {
+  height: 190px;
+  background: #ead8c4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #795035;
+  font-weight: 700;
+}
+
+.client-product-info {
+  padding: 22px;
+}
+
+.client-product-info small {
+  color: #b87943;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.client-product-info h3 {
+  margin: 10px 0;
+  font-size: 19px;
+}
+
+.client-product-info p {
+  color: #806d5e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.featured-carousel {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 3px 25px;
+  scrollbar-width: thin;
+  scrollbar-color: #b87943 #eadfd1;
+}
+
+.featured-track {
+  display: flex;
+  gap: 25px;
+  width: max-content;
+}
+
+@media (max-width: 800px) {
+  .client-hero {
+    grid-template-columns: 1fr;
+    padding: 55px 7%;
+  }
+
+  .client-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .client-products-grid {
+    grid-template-columns: 1fr;
+  }
+}
