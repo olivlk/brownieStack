@@ -8,6 +8,9 @@ import Footer from './component/footer'
 // Public Pages
 import ClientPage from './pages/home'
 import MenuPage from './pages/menuPage'
+import Corujao from './pages/corujao'
+import Sobre from './pages/sobre'
+
 
 // Admin Pages
 import AdmLogin from './pages/admin/admLogin'
@@ -54,6 +57,8 @@ function App() {
         <Route path="/" element={<ClientPage />} />
         <Route path="/login" element={<AdmLogin />} />
         <Route path="/cardapio" element={<MenuPage />} />
+        <Route path="/corujao" element={<Corujao />} />
+        <Route path='/sobre' element={<Sobre />} />
 
         {adminRoutes.map(({ path, title, subtitle, Page }) => (
           <Route

@@ -1,6 +1,8 @@
 import '../styles/pagesStyle/menuPage.css'
-import { Link } from 'react-router-dom'
-
+import Header from '../component/clientHeader'
+import Footer from '../component/clientFooter'
+import HeroSlider from '../component/heroSlider'
+import Revelar from '../component/revelar'
 
 const products = [
   {
@@ -43,52 +45,45 @@ const products = [
 function MenuPage() {
   return (
     <div className="menu-page">
-      <header className="menu-header">
-        <Link to="/" className="client-logo">
-          brownieStack<span>/&gt;</span>
-        </Link>
-
-        <Link to="/" className="back-home">
-          ← Voltar para início
-        </Link>
-      </header>
+      <Header />
 
       <main>
-        <section className="menu-hero">
-          <span>FEITO PARA ADOÇAR SEU DIA</span>
-          <h1>Nosso cardápio.</h1>
-          <p>
-            Conheça nossos sabores e encontre seu novo favorito.
-          </p>
-        </section>
+        <HeroSlider
+          titulo="Nosso"
+          destaque="cardápio."
+          texto="Conheça nossos sabores e encontre seu novo favorito."
+        />
 
-        <section className="menu-catalog">
-          <div className="menu-catalog-heading">
-            <h2>Todos os sabores</h2>
-            <p>Preparados com carinho e muito chocolate.</p>
-          </div>
+        <section className="menu-catalog" id="catalogo">
+          <Revelar>
+            <div className="menu-catalog-heading">
+              <h2>Todos os sabores</h2>
+              <p>Preparados com carinho e muito chocolate.</p>
+            </div>
+          </Revelar>
 
           <div className="menu-grid">
-            {products.map((product) => (
-              <article className="menu-product" key={product.name}>
-                <div className="menu-product-image">
-                  <img
-                    src={product.image}
-                    alt={`Brownie de ${product.name}`}
-                  />
-                </div>
+            {products.map((product, i) => (
+              <Revelar key={product.name} atraso={(i % 3) * 150}>
+                <article className="menu-product">
+                  <div className="menu-product-image">
+                    <img src={product.image} alt={`Brownie de ${product.name}`} />
+                  </div>
 
-                <div className="menu-product-info">
-                  <small>{product.category}</small>
-                  <h3>Brownie de {product.name}</h3>
-                  <p>{product.description}</p>
-                  <strong>{product.price}</strong>
-                </div>
-              </article>
+                  <div className="menu-product-info">
+                    <small>{product.category}</small>
+                    <h3>Brownie de {product.name}</h3>
+                    <p>{product.description}</p>
+                    <strong>{product.price}</strong>
+                  </div>
+                </article>
+              </Revelar>
             ))}
           </div>
         </section>
       </main>
+
+      <Footer />
     </div>
   )
 }

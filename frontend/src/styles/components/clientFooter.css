@@ -3,6 +3,7 @@
   color: #f8f3eb;
   padding: 40px 10%;
   text-align: center;
+  height: 220px;
 }
 
 .client-footer span {
@@ -14,10 +15,39 @@
   margin: 12px 0;
 }
 
-.span-footer {
+.client-footer .span-brownie {
   font-weight: bold;
+  color: #e4b07f; 
+
+}
+
+.client-footer .span-stack {
+  font-weight: bold;
+  color: #af805a; 
+
+
 }
 
 .p-footer {
   font-size: 12px;
 }
+
+.footer-contato {
+  align-items: center;
+}
+
+.footer-contato .footer-insta {
+  color: #d3bdab;    /* cor do ícone */
+  display: inline-flex;
+  font-size: 30px;   /* tamanho do ícone */
+  transition: transform 0.2s ease;
+}
+
+.footer-contato .footer-insta:hover {
+  color: #e1306c;
+  transform: scale(1.15);
+}
+
+
+
+

@@ -1,0 +1,177 @@
+.slider {
+  position: relative;
+  height: 75vh;
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #35190f;
+  text-align: center;
+}
+
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.slide.ativo {
+  opacity: 1;
+}
+
+.slide.ativo.entrando {
+  animation: entrar-esquerda 5.2s ease-in-out both;
+}
+
+.slide.saindo {
+  opacity: 1;
+  animation: sair-direita 5.2s ease-in-out both;
+}
+
+@keyframes entrar-esquerda {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sair-direita {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.slider-texto h1,
+.slider-texto p {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.slider-texto a {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* escurece a foto para o texto ficar legível */
+.slider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 14, 6, 0.55);
+}
+
+.slider-texto {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  padding: 0 56px;
+  color: #fffaf3;
+}
+
+.slider-texto h1 {
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: #fffaf3;
+}
+
+.slider-texto h1 span {
+  display: block;
+  color: #f0b27a;
+}
+
+.slider-texto p {
+  margin: 20px 0 30px;
+  line-height: 1.8;
+}
+
+.slider-texto a {
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: #fffaf3;
+  color: #35190f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.seta {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  translate: 0 -50%;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 250, 243, 0.85);
+  color: #35190f;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.anterior {
+  left: 12px;
+}
+
+.proxima {
+  right: 12px;
+}
+
+.pontos {
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.pontos button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 250, 243, 0.45);
+  cursor: pointer;
+}
+
+.pontos button.ativo {
+  background: #fffaf3;
+}
+
+/* mantém a camada escura e o texto por cima das fotos */
+.slider::after {
+  z-index: 2;
+}
+
+.slider-texto,
+.seta {
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.saindo {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide.ativo.entrando {
+    animation: none;
+  }
+
+  .slide.saindo {
+    animation: none;
+    opacity: 0;
+  }
+}

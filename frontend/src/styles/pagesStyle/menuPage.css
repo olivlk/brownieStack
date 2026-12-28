@@ -1,18 +1,8 @@
-
 .menu-page {
   min-height: 100vh;
   background: #f8f3eb;
   color: #382319;
-}
-
-.menu-header {
-  height: 85px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #fffaf3;
-  border-bottom: 1px solid #eadfd1;
+  
 }
 
 .back-home {
@@ -66,7 +56,7 @@
 }
 
 .menu-product:hover {
-  transform: translateY(-6px);
+  transform: translateY(-10px);
 }
 
 .menu-product-image {
@@ -119,4 +109,10 @@
   .menu-header {
     padding: 0 5%;
   }
+}
+
+/* igualando os tamanhos dos cards*/
+.menu-grid .revelar,
+.menu-grid .menu-product {
+  height: 100%;
 }

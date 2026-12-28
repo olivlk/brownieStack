@@ -20,10 +20,27 @@ html {
   text-align: center;
 }
 
-.collage-content { max-width: 640px; padding: 24px; }
-.collage-content h1 { font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.05; margin-bottom: 24px; }
-.collage-content h1 span { display: block; color: #b4532a; }
-.collage-content p { color: #806d5e; line-height: 1.8; margin-bottom: 30px; }
+.collage-content {
+  max-width: 640px;
+  padding: 24px;
+}
+
+.collage-content h1 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.collage-content h1 span {
+  display: block;
+  color: #b4532a;
+}
+
+.collage-content p {
+  color: #806d5e;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
 
 .collage-button {
   display: inline-block;
@@ -33,9 +50,24 @@ html {
   color: #fff;
 }
 
-.collage-photo { position: absolute; width: clamp(150px, 17vw, 300px); aspect-ratio: 4/5; object-fit: cover; }
-.photo-1 { top: 6%; left: 3%; rotate: -5deg; }
-.photo-2 { top: 8%; right: 4%; rotate: 6deg; }
+.collage-photo {
+  position: absolute;
+  width: clamp(150px, 17vw, 300px);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+.photo-1 {
+  top: 6%;
+  left: 3%;
+  rotate: -5deg;
+}
+
+.photo-2 {
+  top: 8%;
+  right: 4%;
+  rotate: 6deg;
+}
 
 /* TÍTULOS */
 .section-heading {
@@ -43,8 +75,8 @@ html {
   margin-bottom: 45px;
 }
 
-.section-heading > span,
-.client-about-section > div > span {
+.section-heading>span,
+.client-about-section>div>span {
   color: #b87943;
   font-size: 11px;
   font-weight: 800;
@@ -89,7 +121,7 @@ html {
   padding: 14px 24px;
   background: #382319;
   color: #fffaf3;
-  border-radius: 7px;
+  border-radius: 24px;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
@@ -119,9 +151,26 @@ html {
   line-height: 1.9;
 }
 
+
+.client-smallHistory {
+  padding: 85px 10%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+
+}
+
+.client-smallHistory p {
+  color: #806d5e;
+  line-height: 1.9;
+}
+
 /* RESPONSIVO */
 @media (max-width: 1000px) {
-  .collage-photo { display: none; }
+  .collage-photo {
+    display: none;
+  }
 }
 
 @media (max-width: 800px) {
@@ -142,5 +191,35 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }
+
+/*alinhando os textos */
+.client-about-section {
+  grid-template-columns: 1fr 1fr;
+  align-items: end;        /* título e texto descem juntos */
+  min-height: 360px;       /* aumente para descerem mais */
+  padding: 90px 8% 40px;
+}
+
+.client-about-section h2{
+  color: #806d5e;
+
+}
+
+@media (max-width: 800px) {
+  .client-about-section {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 55px 7%;
+  }
+}
+
+@media (min-width: 801px) {
+  .client-about-section p {
+    margin-top: 60px;
+  }
+}
+
